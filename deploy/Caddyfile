@@ -1,0 +1,37 @@
+# Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+# Install Caddy, place this at /etc/caddy/Caddyfile, then: sudo systemctl reload caddy
+#
+# Replace hexoramods.com with your actual domain.
+
+hexoramods.com, www.hexoramods.com {
+    # Compression
+    encode gzip zstd
+
+    # Security headers (Caddy adds HTTPS; CSP/X-Frame come from the app)
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        # Prevent Caddy from leaking version
+        -Server
+    }
+
+    # Cache static assets aggressively
+    @static {
+        path *.css *.js *.png *.jpg *.jpeg *.webp *.svg *.woff2
+    }
+    header @static Cache-Control "public, max-age=31536000, immutable"
+
+    # Proxy everything to Node
+    reverse_proxy localhost:3000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    # Logs
+    log {
+        output file /var/log/caddy/hexoramods.log {
+            roll_size 50mb
+            roll_keep 10
+        }
+        format json
+    }
+}

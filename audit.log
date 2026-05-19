@@ -1,0 +1,17 @@
+{"t":"2026-05-18T16:03:18.066Z","ip":"::1","user":"admin","event":"login_success","details":null}
+{"t":"2026-05-18T16:03:34.686Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["content"]}}
+{"t":"2026-05-18T16:04:09.947Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["content"]}}
+{"t":"2026-05-18T16:04:21.521Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["content"]}}
+{"t":"2026-05-18T16:04:30.901Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["content"]}}
+{"t":"2026-05-18T16:04:48.764Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["content"]}}
+{"t":"2026-05-18T16:06:32.885Z","ip":"::1","user":"admin","event":"settings_update","details":{"keys":["buttons"]}}
+{"t":"2026-05-18T16:08:24.635Z","ip":"::1","user":"admin","event":"mod_update","details":{"id":6}}
+{"t":"2026-05-18T16:08:28.805Z","ip":"::1","user":"admin","event":"mod_update","details":{"id":6}}
+{"t":"2026-05-18T16:25:26.919Z","ip":"::1","user":"admin","event":"login_success","details":null}
+{"t":"2026-05-18T16:29:45.737Z","ip":"::1","user":"admin","event":"login_success","details":null}
+{"t":"2026-05-18T16:29:54.181Z","ip":"::1","user":"admin","event":"mod_update","details":{"id":6}}
+{"t":"2026-05-18T16:31:12.831Z","ip":"::1","user":"admin","event":"mod_update","details":{"id":1}}
+{"t":"2026-05-18T16:40:45.799Z","ip":"::1","user":"admin","event":"login_success","details":null}
+{"t":"2026-05-18T16:45:37.674Z","ip":"::1","user":"admin","event":"login_success","details":null}
+{"t":"2026-05-18T16:45:48.287Z","ip":"::1","user":"admin","event":"mod_update","details":{"id":1}}
+{"t":"2026-05-18T21:40:32.110Z","ip":"::1","user":"admin","event":"login_success","details":null}

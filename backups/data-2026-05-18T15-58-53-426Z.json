@@ -1,0 +1,242 @@
+{
+  "mods": [
+    {
+      "id": 1,
+      "name": "Create: Chronicles",
+      "tag": "technology",
+      "tagLabel": "TECHNOLOGY",
+      "emoji": "⚙️",
+      "img": "mod_create.png",
+      "desc": "Expand the limits of creativity with advanced machinery and automation.",
+      "downloads": "1.2M",
+      "rating": "4.9",
+      "author": "simibubi",
+      "version": "1.20.1",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "name": "Ars Nouveau",
+      "tag": "magic",
+      "tagLabel": "MAGIC",
+      "emoji": "🔮",
+      "img": "mod_ars.png",
+      "desc": "A magical experience with spells, rituals and mysterious altars.",
+      "downloads": "987K",
+      "rating": "4.8",
+      "author": "baileyholl",
+      "version": "1.20.1",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "name": "Cataclysm",
+      "tag": "adventure",
+      "tagLabel": "ADVENTURE",
+      "emoji": "⚔️",
+      "img": "mod_cataclysm.png",
+      "desc": "Face terrifying bosses and discover new dangers in your world.",
+      "downloads": "2.1M",
+      "rating": "4.9",
+      "author": "LioMajor",
+      "version": "1.20.1",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "name": "Structory",
+      "tag": "worldgen",
+      "tagLabel": "WORLD GEN",
+      "emoji": "🏰",
+      "img": "mod_structory.png",
+      "desc": "Generate stunning structures and bring your world to life.",
+      "downloads": "654K",
+      "rating": "4.7",
+      "author": "Starmute",
+      "version": "1.20.1",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "name": "Macaw's Furniture",
+      "tag": "decoration",
+      "tagLabel": "DECORATION",
+      "emoji": "🪑",
+      "img": "mod_furniture.png",
+      "desc": "Over 1000+ furniture items to decorate your dream builds.",
+      "downloads": "1.5M",
+      "rating": "4.8",
+      "author": "sketch_macaw",
+      "version": "1.20.1",
+      "featured": true
+    },
+    {
+      "id": 6,
+      "name": "Applied Energistics 2",
+      "tag": "technology",
+      "tagLabel": "TECHNOLOGY",
+      "emoji": "💾",
+      "img": "",
+      "desc": "A mod about Matter, Energy and using them to conquer the world.",
+      "downloads": "3.2M",
+      "rating": "4.9",
+      "author": "AlgorithmX2",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 7,
+      "name": "Botania",
+      "tag": "magic",
+      "tagLabel": "MAGIC",
+      "emoji": "🌺",
+      "img": "",
+      "desc": "A tech mod themed around natural magic with flowers and mana.",
+      "downloads": "2.8M",
+      "rating": "4.8",
+      "author": "Vazkii",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 8,
+      "name": "Alex's Mobs",
+      "tag": "adventure",
+      "tagLabel": "ADVENTURE",
+      "emoji": "🦁",
+      "img": "",
+      "desc": "Adds 80+ new mobs with loot, animations and unique behaviors.",
+      "downloads": "1.9M",
+      "rating": "4.7",
+      "author": "sb_alex",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 9,
+      "name": "Terralith",
+      "tag": "worldgen",
+      "tagLabel": "WORLD GEN",
+      "emoji": "🌋",
+      "img": "",
+      "desc": "Revamps vanilla world generation with over 95 new biomes.",
+      "downloads": "4.1M",
+      "rating": "4.9",
+      "author": "Starmute",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 10,
+      "name": "Farmer's Delight",
+      "tag": "food",
+      "tagLabel": "FOOD",
+      "emoji": "🍖",
+      "img": "",
+      "desc": "A cozy expansion to farming and cooking in Minecraft.",
+      "downloads": "2.3M",
+      "rating": "4.9",
+      "author": "vectorwing",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 11,
+      "name": "Quark",
+      "tag": "utility",
+      "tagLabel": "UTILITY",
+      "emoji": "🔧",
+      "img": "",
+      "desc": "A mod with small vanity additions and useful tweaks to the game.",
+      "downloads": "5.6M",
+      "rating": "4.8",
+      "author": "Vazkii",
+      "version": "1.20.1",
+      "featured": false
+    },
+    {
+      "id": 12,
+      "name": "Iron Chests",
+      "tag": "storage",
+      "tagLabel": "STORAGE",
+      "emoji": "📦",
+      "img": "",
+      "desc": "Upgrade your storage with a variety of powerful metal chests.",
+      "downloads": "1.1M",
+      "rating": "4.6",
+      "author": "progwml6",
+      "version": "1.20.1",
+      "featured": false
+    }
+  ],
+  "settings": {
+    "name": "ModCraft",
+    "tagline": "Enhance Your Minecraft World",
+    "buttons": {
+      "hero-browse": {
+        "label": "☰ BROWSE MODS →",
+        "url": "",
+        "visible": true
+      },
+      "hero-team": {
+        "label": "👥 MEET THE TEAM",
+        "url": "",
+        "visible": true
+      },
+      "nav-discord": {
+        "label": "JOIN DISCORD",
+        "url": "",
+        "visible": true
+      },
+      "community-discord": {
+        "label": "Join Discord",
+        "url": "",
+        "visible": true
+      },
+      "view-all-categories": {
+        "label": "VIEW ALL CATEGORIES →",
+        "url": "",
+        "visible": true
+      },
+      "view-all-mods": {
+        "label": "VIEW ALL MODS →",
+        "url": "",
+        "visible": true
+      },
+      "newsletter-subscribe": {
+        "label": "Subscribe",
+        "url": "",
+        "visible": true
+      },
+      "support-send": {
+        "label": "Send Message",
+        "url": "",
+        "visible": true
+      },
+      "footer-discord": {
+        "label": "Discord",
+        "url": "discord.gg/royals",
+        "visible": true
+      },
+      "footer-twitter": {
+        "label": "Twitter",
+        "url": "",
+        "visible": true
+      },
+      "footer-youtube": {
+        "label": "YouTube",
+        "url": "",
+        "visible": true
+      },
+      "footer-github": {
+        "label": "GitHub",
+        "url": "",
+        "visible": true
+      }
+    }
+  },
+  "admin": {
+    "username": "admin",
+    "passwordHash": "448ef942f92ec6a04bd9e856df4edcc5:febc55dd33ed7cd25cac8c848a8a84ec9800356789e3ef2c6f28d91bc5fca5bc4ead8088dfd89c1767b44db182df92bcbd80f0a5e49f2c15ee472aa6f0b650ad"
+  }
+}

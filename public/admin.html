@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>HexoraMods Admin Panel</title>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Exo+2:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo"><span class="logo-mod">HEXORA</span><span class="logo-craft">MODS</span></div>
+    <div class="login-sub">Admin Panel</div>
+    <h2>Welcome Back</h2>
+    <p class="login-hint">Sign in to manage your platform</p>
+    <div class="login-form">
+      <div class="field-group">
+        <label>Username</label>
+        <input type="text" id="login-user" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div id="login-error" class="login-error" style="display:none">❌ Invalid credentials</div>
+      <button class="a-btn-primary" onclick="doLogin()">Sign In →</button>
+    </div>
+    <p class="login-demo">🔒 Default password set on first run. Change it immediately after first login.</p>
+    <a href="/home" class="back-site">← Back to Site</a>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="admin-app" class="admin-app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="a-sidebar" id="a-sidebar">
+    <div class="a-sidebar-logo">
+      <span class="logo-mod">HEXORA</span><span class="logo-craft">MODS</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <nav class="a-nav">
+      <a href="#" class="a-nav-item active" id="nav-dashboard" onclick="showSection('dashboard');return false;">
+        <span class="a-nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="a-nav-item" id="nav-mods" onclick="showSection('mods');return false;">
+        <span class="a-nav-icon">🎮</span> Mods
+        <span class="a-nav-badge" id="badge-mods">0</span>
+      </a>
+      <a href="#" class="a-nav-item" id="nav-categories" onclick="showSection('categories');return false;">
+        <span class="a-nav-icon">📁</span> Categories
+      </a>
+      <a href="#" class="a-nav-item" id="nav-developers" onclick="showSection('developers');return false;">
+        <span class="a-nav-icon">👨‍💻</span> Developers
+      </a>
+      <a href="#" class="a-nav-item" id="nav-content" onclick="showSection('content');return false;">
+        <span class="a-nav-icon">📝</span> Content
+      </a>
+      <a href="#" class="a-nav-item" id="nav-buttons" onclick="showSection('buttons');return false;">
+        <span class="a-nav-icon">🔘</span> Buttons
+      </a>
+      <a href="#" class="a-nav-item" id="nav-settings" onclick="showSection('settings');return false;">
+        <span class="a-nav-icon">⚙️</span> Settings
+      </a>
+    </nav>
+    <div class="a-sidebar-bottom">
+      <a href="/home" target="_blank" class="a-view-site">🌐 View Site</a>
+      <button class="a-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="a-main">
+
+    <!-- TOPBAR -->
+    <div class="a-topbar">
+      <div class="a-topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="a-breadcrumb" id="a-breadcrumb">Dashboard</div>
+      </div>
+      <div class="a-topbar-right">
+        <div id="backend-status" style="font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;background:rgba(139,148,158,.1);color:var(--a-text2)">⏳ Checking backend...</div>
+        <div class="a-user">
+          <div class="a-user-avatar">A</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="a-toast" class="a-toast"></div>
+
+    <!-- DASHBOARD -->
+    <section id="section-dashboard" class="a-section active">
+      <div class="a-section-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back! Here's what's happening on HexoraMods.</p>
+        </div>
+      </div>
+      <div class="a-stats-grid">
+        <div class="a-stat-card">
+          <div class="a-stat-icon" style="background:rgba(74,222,128,.1);color:#4ade80">🎮</div>
+          <div class="a-stat-info"><div class="a-stat-num" id="dash-total-mods">0</div><div class="a-stat-label">Total Mods</div></div>
+        </div>
+        <div class="a-stat-card">
+          <div class="a-stat-icon" style="background:rgba(96,165,250,.1);color:#60a5fa">⭐</div>
+          <div class="a-stat-info"><div class="a-stat-num" id="dash-featured">0</div><div class="a-stat-label">Featured Mods</div></div>
+        </div>
+        <div class="a-stat-card">
+          <div class="a-stat-icon" style="background:rgba(251,191,36,.1);color:#fbbf24">📁</div>
+          <div class="a-stat-info"><div class="a-stat-num" id="dash-cats">10</div><div class="a-stat-label">Categories</div></div>
+        </div>
+        <div class="a-stat-card">
+          <div class="a-stat-icon" style="background:rgba(248,113,113,.1);color:#f87171">⬇️</div>
+          <div class="a-stat-info"><div class="a-stat-num">10M+</div><div class="a-stat-label">Total Downloads</div></div>
+        </div>
+      </div>
+      <div class="a-dash-grid">
+        <div class="a-card">
+          <div class="a-card-header"><h3>Recent Mods</h3><button class="a-btn-sm" onclick="showSection('mods')">View All</button></div>
+          <div id="dash-recent-mods"></div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-header"><h3>Quick Actions</h3></div>
+          <div class="quick-actions">
+            <button class="a-btn-primary" onclick="showSection('mods');setTimeout(openAddMod,200)">➕ Add New Mod</button>
+            <button class="a-btn-secondary" onclick="showSection('categories')">📁 Manage Categories</button>
+            <button class="a-btn-secondary" onclick="showSection('developers')">👨‍💻 Manage Developers</button>
+            <button class="a-btn-secondary" onclick="showSection('settings')">⚙️ Site Settings</button>
+            <button class="a-btn-danger" onclick="resetData()">🔄 Reset to Defaults</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODS SECTION -->
+    <section id="section-mods" class="a-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
+        <div>
+          <h1 style="font-family:'Exo 2',sans-serif;font-size:26px;font-weight:900;margin-bottom:4px">Mod Management</h1>
+          <p style="color:var(--a-text2);font-size:14px">Add, edit and delete mods from the platform.</p>
+        </div>
+        <button class="a-btn-primary" style="flex-shrink:0" onclick="openAddMod()">➕ Add New Mod</button>
+      </div>
+      <div class="a-card">
+        <div class="a-table-controls">
+          <input type="text" class="a-search" placeholder="Search mods..." oninput="searchAdminMods(this.value)" />
+          <select class="a-select" onchange="filterAdminMods(this.value)">
+            <option value="all">All Categories</option>
+            <option value="technology">Technology</option>
+            <option value="magic">Magic</option>
+            <option value="adventure">Adventure</option>
+            <option value="worldgen">World Gen</option>
+            <option value="decoration">Decoration</option>
+            <option value="utility">Utility</option>
+            <option value="storage">Storage</option>
+            <option value="food">Food</option>
+          </select>
+        </div>
+        <div class="a-table-wrap">
+          <table class="a-table" id="mods-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Mod</th><th>Category</th><th>Author</th><th>Version</th>
+                <th>Downloads</th><th>Rating</th><th>Featured</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mods-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section id="section-categories" class="a-section">
+      <div class="a-section-header">
+        <div><h1>Categories</h1><p>Manage mod categories shown on the site.</p></div>
+      </div>
+      <div class="cats-admin-grid" id="cats-admin-grid"></div>
+    </section>
+
+    <!-- DEVELOPERS SECTION -->
+    <section id="section-developers" class="a-section">
+      <div class="a-section-header">
+        <div><h1>Developers</h1><p>View and manage developer profiles.</p></div>
+      </div>
+      <div class="a-card">
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>Developer</th><th>Role</th><th>Mods</th><th>Description</th></tr></thead>
+            <tbody id="devs-admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section id="section-content" class="a-section">
+      <div class="a-section-header">
+        <div>
+          <h1>Homepage Content</h1>
+          <p>Edit every text, number, and list shown on the homepage.</p>
+        </div>
+        <button class="a-btn-primary" onclick="saveAllContent()">💾 Save All Content</button>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h3>🦸 Hero Section</h3></div>
+        <div class="settings-form">
+          <div class="field-group"><label>Eyebrow Text</label><input class="a-input" id="c-hero-eyebrow"/></div>
+          <div class="field-group"><label>Title (line 1)</label><input class="a-input" id="c-hero-title1"/></div>
+          <div class="field-group"><label>Title (line 2, green)</label><input class="a-input" id="c-hero-title2"/></div>
+          <div class="field-group"><label>Description</label><textarea class="a-input a-textarea" id="c-hero-desc"></textarea></div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>📊 Stats Bar (homepage)</h3>
+          <button class="a-btn-sm" onclick="addContentRow('stats')">➕ Add</button>
+        </div>
+        <div id="c-stats-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>👥 Community Page Stats</h3>
+          <button class="a-btn-sm" onclick="addContentRow('communityStats')">➕ Add</button>
+        </div>
+        <div id="c-communityStats-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>📁 Categories</h3>
+          <button class="a-btn-sm" onclick="addContentRow('categories')">➕ Add</button>
+        </div>
+        <div id="c-categories-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>👨‍💻 Developers</h3>
+          <button class="a-btn-sm" onclick="addContentRow('devs')">➕ Add</button>
+        </div>
+        <div id="c-devs-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>❓ FAQs</h3>
+          <button class="a-btn-sm" onclick="addContentRow('faqs')">➕ Add</button>
+        </div>
+        <div id="c-faqs-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>🧑‍🤝‍🧑 Team (About Page)</h3>
+          <button class="a-btn-sm" onclick="addContentRow('team')">➕ Add</button>
+        </div>
+        <div id="c-team-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header">
+          <h3>💬 Forum Posts</h3>
+          <button class="a-btn-sm" onclick="addContentRow('forumPosts')">➕ Add</button>
+        </div>
+        <div id="c-forumPosts-list" class="content-list"></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h3>📧 Newsletter Section</h3></div>
+        <div class="settings-form">
+          <div class="field-group"><label>Title</label><input class="a-input" id="c-newsletter-title"/></div>
+          <div class="field-group"><label>Description</label><textarea class="a-input a-textarea" id="c-newsletter-desc"></textarea></div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h3>ℹ️ About Section</h3></div>
+        <div class="settings-form">
+          <div class="field-group"><label>Heading</label><input class="a-input" id="c-about-heading"/></div>
+          <div class="field-group"><label>Body</label><textarea class="a-input a-textarea" id="c-about-body"></textarea></div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h3>📌 Footer</h3></div>
+        <div class="settings-form">
+          <div class="field-group"><label>Brand Description</label><textarea class="a-input a-textarea" id="c-footer-brand"></textarea></div>
+          <div class="field-group"><label>Copyright Line</label><input class="a-input" id="c-footer-copyright"/></div>
+        </div>
+      </div>
+
+      <div style="position:sticky;bottom:0;padding:16px 0;background:linear-gradient(transparent,var(--a-bg) 30%);text-align:right">
+        <button class="a-btn-primary" onclick="saveAllContent()">💾 Save All Content</button>
+      </div>
+    </section>
+
+    <!-- BUTTONS SECTION -->
+    <section id="section-buttons" class="a-section">
+      <div class="a-section-header">
+        <div>
+          <h1>Buttons</h1>
+          <p>Control every button on the homepage — label, visibility, and optional URL override.</p>
+        </div>
+        <button class="a-btn-primary" onclick="saveAllButtons()">💾 Save All Buttons</button>
+      </div>
+      <div class="a-card">
+        <div style="padding:12px 16px;color:var(--a-text2);font-size:13px;border-bottom:1px solid rgba(255,255,255,.06)">
+          💡 Leave URL blank to keep the default in-site action. Fill URL to redirect the button to an external link instead.
+        </div>
+        <div class="a-table-wrap">
+          <table class="a-table" id="buttons-table">
+            <thead>
+              <tr>
+                <th>Button ID</th>
+                <th>Label</th>
+                <th>URL (optional)</th>
+                <th>Visible</th>
+              </tr>
+            </thead>
+            <tbody id="buttons-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS SECTION -->
+    <section id="section-settings" class="a-section">
+      <div class="a-section-header">
+        <div>
+          <h1>Settings</h1>
+          <p>Configure your HexoraMods platform settings.</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="a-card">
+          <div class="a-card-header"><h3>Site Information</h3></div>
+          <div class="settings-form">
+            <div class="field-group"><label>Site Name</label><input class="a-input" id="set-name" value="HexoraMods"/></div>
+            <div class="field-group"><label>Tagline</label><input class="a-input" id="set-tag" value="Enhance Your Minecraft World"/></div>
+            <div class="field-group"><label>Contact Email</label><input class="a-input" id="set-email" value="hello@hexoramods.com"/></div>
+            <div class="field-group"><label>Discord URL</label><input class="a-input" id="set-discord" value="https://discord.gg/hexoramods"/></div>
+            <button class="a-btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+          </div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-header"><h3>Admin Account</h3></div>
+          <div class="settings-form">
+            <div class="field-group"><label>Username</label><input class="a-input" value="admin" disabled/></div>
+            <div class="field-group"><label>Current Password</label><input type="password" class="a-input" id="set-pw-current" placeholder="Enter current password" autocomplete="current-password"/></div>
+            <div class="field-group"><label>New Password (min 8 chars)</label><input type="password" class="a-input" id="set-pw" placeholder="Enter new password" autocomplete="new-password"/></div>
+            <div class="field-group"><label>Confirm New Password</label><input type="password" class="a-input" id="set-pw2" placeholder="Confirm password" autocomplete="new-password"/></div>
+            <button class="a-btn-primary" onclick="changePassword()">🔒 Update Password</button>
+          </div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-header"><h3>Data Management</h3></div>
+          <div class="settings-form">
+            <p style="color:var(--a-text2);font-size:14px;margin-bottom:16px">Export all mod data or reset to factory defaults.</p>
+            <button class="a-btn-secondary" onclick="exportData()">📤 Export Data (JSON)</button>
+            <button class="a-btn-danger" style="margin-top:10px" onclick="resetData()">🔄 Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MOD MODAL -->
+<div id="mod-modal" class="a-modal-bg" onclick="closeModModal()">
+  <div class="a-modal" onclick="event.stopPropagation()">
+    <div class="a-modal-header">
+      <h2 id="modal-title">Add New Mod</h2>
+      <button class="a-modal-close" onclick="closeModModal()">✕</button>
+    </div>
+    <div class="a-modal-body">
+      <div class="modal-grid">
+        <div class="field-group"><label>Mod Name *</label><input class="a-input" id="m-name" placeholder="e.g. Create: Chronicles"/></div>
+        <div class="field-group"><label>Category *</label>
+          <select class="a-select a-input" id="m-tag">
+            <option value="technology">Technology</option>
+            <option value="magic">Magic</option>
+            <option value="adventure">Adventure</option>
+            <option value="worldgen">World Gen</option>
+            <option value="decoration">Decoration</option>
+            <option value="utility">Utility</option>
+            <option value="storage">Storage</option>
+            <option value="food">Food</option>
+          </select>
+        </div>
+        <div class="field-group"><label>Author *</label><input class="a-input" id="m-author" placeholder="e.g. simibubi"/></div>
+        <div class="field-group"><label>Version</label><input class="a-input" id="m-version" placeholder="e.g. 1.20.1"/></div>
+        <div class="field-group"><label>Downloads</label><input class="a-input" id="m-downloads" placeholder="e.g. 1.2M"/></div>
+        <div class="field-group"><label>Rating (0-5)</label><input class="a-input" id="m-rating" type="number" min="0" max="5" step="0.1" placeholder="4.9"/></div>
+        <div class="field-group modal-full"><label>Description *</label><textarea class="a-input a-textarea" id="m-desc" placeholder="Describe this mod..."></textarea></div>
+        <div class="field-group"><label>Emoji Icon</label><input class="a-input" id="m-emoji" placeholder="⚙️"/></div>
+        <div class="field-group modal-full">
+          <label style="font-size:13px;font-weight:600;color:var(--a-text2);display:block;margin-bottom:8px">🖼️ Mod Thumbnail (PNG, JPG, WEBP, GIF)</label>
+          <div id="img-drop-zone" class="file-drop-zone" style="min-height:90px;padding:12px;display:flex;align-items:center;justify-content:center" onclick="document.getElementById('m-img-input').click()" ondragover="handleImgDragOver(event)" ondragleave="handleImgDragLeave(event)" ondrop="handleImgDrop(event)">
+            <div id="img-drop-content" style="text-align:center">
+              <div class="file-drop-icon" style="font-size:22px;margin-bottom:4px">🖼️</div>
+              <div class="file-drop-text" style="font-size:12px;font-weight:600">Drag & drop image here or click to browse</div>
+            </div>
+            <div id="img-preview" style="display:none;align-items:center;justify-content:center;gap:12px;width:100%">
+              <img id="img-preview-src" src="" style="max-height:50px;border-radius:6px;border:1px solid rgba(255,255,255,.1);object-fit:cover"/>
+              <div style="flex-grow:1;text-align:left;min-width:0">
+                <div id="img-preview-name" style="font-size:12px;font-weight:600;color:var(--a-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+                <div id="img-preview-size" style="font-size:10px;color:var(--a-text2)"></div>
+              </div>
+              <button class="file-remove-btn" onclick="removeImg(event)" style="margin:0">✕ Remove</button>
+            </div>
+          </div>
+          <input type="file" id="m-img-input" accept="image/*" style="display:none" onchange="handleImgSelect(this)"/>
+          <div style="margin-top:10px">
+            <label style="font-size:11px;font-weight:600;color:var(--a-text2);display:block;margin-bottom:6px">— or enter Image Filename/URL —</label>
+            <input class="a-input" id="m-img" placeholder="mod_create.png or https://..."/>
+          </div>
+        </div>
+
+        <!-- FILE UPLOAD ZONE -->
+        <div class="modal-full">
+          <label style="font-size:13px;font-weight:600;color:var(--a-text2);display:block;margin-bottom:8px">📦 Mod File (.jar, .zip, .mrpack or any)</label>
+          <div id="file-drop-zone" class="file-drop-zone" onclick="document.getElementById('m-file-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
+            <div id="file-drop-content">
+              <div class="file-drop-icon">📂</div>
+              <div class="file-drop-text">Drag & drop your mod file here</div>
+              <div class="file-drop-sub">or click to browse · .jar .zip .mrpack and more</div>
+            </div>
+            <div id="file-preview" style="display:none">
+              <div class="file-preview-icon">📦</div>
+              <div id="file-preview-name" class="file-preview-name"></div>
+              <div id="file-preview-size" class="file-preview-size"></div>
+              <button class="file-remove-btn" onclick="removeFile(event)">✕ Remove</button>
+            </div>
+          </div>
+          <input type="file" id="m-file-input" style="display:none" onchange="handleFileSelect(this)"/>
+          <div style="margin-top:10px">
+            <label style="font-size:12px;font-weight:600;color:var(--a-text2);display:block;margin-bottom:6px">— or paste a Download URL —</label>
+            <input class="a-input" id="m-file-url" placeholder="https://modrinth.com/mod/... or CurseForge link"/>
+          </div>
+          <div id="file-warning" style="display:none;margin-top:8px;padding:10px 14px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:8px;font-size:12px;color:#fbbf24">
+            ⚠️ Large files (&gt;5MB) may cause issues with browser storage. Consider using a download URL instead.
+          </div>
+        </div>
+
+        <div class="featured-row">
+          <input type="checkbox" id="m-featured"/>
+          <label for="m-featured">⭐ Mark as Featured Mod</label>
+        </div>
+      </div>
+    </div>
+    <div class="a-modal-footer">
+      <button class="a-btn-secondary" onclick="closeModModal()">Cancel</button>
+      <button class="a-btn-primary" onclick="saveMod()">💾 Save Mod</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div id="delete-modal" class="a-modal-bg" onclick="closeDeleteModal()">
+  <div class="a-modal a-modal-sm" onclick="event.stopPropagation()">
+    <div class="a-modal-header"><h2>Confirm Delete</h2><button class="a-modal-close" onclick="closeDeleteModal()">✕</button></div>
+    <div class="a-modal-body"><p>Are you sure you want to delete <strong id="delete-mod-name"></strong>? This cannot be undone.</p></div>
+    <div class="a-modal-footer">
+      <button class="a-btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+      <button class="a-btn-danger" onclick="confirmDelete()">🗑️ Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
